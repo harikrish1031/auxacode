@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: #050505;
+  color: #f8f6f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(250, 204, 21, 0.25);
+  color: #fff;
+}
+
+@keyframes slide-bg {
+  0%, 100% {
+    transform: translateX(-10%);
+  }
+  50% {
+    transform: translateX(10%);
+  }
+}
+
+.animate-slide-bg {
+  animation: slide-bg 25s ease-in-out infinite;
+}

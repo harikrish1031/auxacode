@@ -1,0 +1,27 @@
+export default function Navbar() {
+  return (
+    <nav className="flex items-center justify-between px-8 py-4 bg-neutral-950 text-white shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
+
+      {/* Logo */}
+      <div className="text-2xl font-bold tracking-wide text-amber-200">
+        FITNESS PRO
+      </div>
+
+      {/* Menu */}
+      <ul className="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+        <li className="hover:text-amber-200 cursor-pointer">FIND A GYM</li>
+        <li className="hover:text-amber-200 cursor-pointer">WHY JOIN</li>
+        <li className="hover:text-amber-200 cursor-pointer">FRANCHISE</li>
+        <li className="hover:text-amber-200 cursor-pointer">TRAINING</li>
+        <li className="hover:text-amber-200 cursor-pointer">BLOG</li>
+        <li className="hover:text-amber-200 cursor-pointer">CAREERS</li>
+      </ul>
+
+      {/* CTA Button */}
+      <button className="bg-amber-500 text-black px-5 py-2 rounded-full font-semibold hover:bg-amber-600">
+        TRY US FOR FREE
+      </button>
+
+    </nav>
+  );
+}

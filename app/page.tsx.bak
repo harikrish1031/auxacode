@@ -1,0 +1,333 @@
+import Navbar from "./components/Navbar";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-black via-gray-950 to-gray-900 text-white">
+
+      {/* Navbar */}
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative h-[90vh] flex items-center justify-center text-center px-6 overflow-hidden">
+        <div className="absolute inset-0">
+          <div
+            className="absolute inset-0 w-[150%] -left-[25%] bg-cover bg-center animate-slide-bg"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74')",
+            }}
+          />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+        <div className="relative z-10 p-8 rounded-xl">
+          <h2 className="text-5xl font-bold mb-4 drop-shadow-[0_25px_25px_rgba(0,0,0,0.45)]">
+            Transform Your Body
+          </h2>
+          <p className="text-gray-200 mb-6 max-w-xl drop-shadow-[0_15px_15px_rgba(0,0,0,0.3)]">
+            Train with the best equipment and expert trainers.
+          </p>
+          <button className="bg-amber-500 text-black px-6 py-3 rounded-xl hover:bg-amber-600 transition">
+            Join Now
+          </button>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="mt-24 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 text-amber-200">Benefits of Gym</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              title: "Stronger Body",
+              description: "Build muscle, improve endurance, and increase overall strength.",
+            },
+            {
+              title: "Better Health",
+              description: "Support your heart, metabolism, and immune system with regular workouts.",
+            },
+            {
+              title: "Mental Clarity",
+              description: "Reduce stress, boost mood, and sharpen focus with fitness routines.",
+            },
+          ].map((benefit) => (
+            <div key={benefit.title} className="bg-gray-950 border border-gray-800 p-6 rounded-2xl text-center hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+              <h3 className="text-xl font-semibold mb-3 text-amber-200">{benefit.title}</h3>
+              <p className="text-gray-400">{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Programs Section */}
+      <section className="mt-24 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 text-amber-200">Our Programs</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          
+          {[
+            {
+              title: "Weight Training",
+              img: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61",
+            },
+            {
+              title: "Cardio Fitness",
+              img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e",
+            },
+            {
+              title: "Yoga & Flexibility",
+              img: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3",
+            },
+          ].map((item) => (
+            <div key={item.title} className="bg-gray-950 rounded-2xl overflow-hidden border border-gray-800 hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+              <img src={item.img} alt={item.title} className="h-48 w-full object-cover" />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold mb-2 text-amber-200">{item.title}</h3>
+                <p className="text-gray-400">Achieve your goals with expert guidance.</p>
+              </div>
+            </div>
+          ))}
+
+        </div>
+      </section>
+
+      {/* Trainers Section */}
+      <section className="mt-24 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 text-amber-200">Expert Trainers</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              name: "Alex",
+              role: "Strength Specialist",
+              img: "https://randomuser.me/api/portraits/men/32.jpg",
+              achievements: ["Certified Personal Trainer", "Powerlifting Champion", "5+ Years Experience"],
+            },
+            {
+              name: "John",
+              role: "Cardio Coach",
+              img: "https://randomuser.me/api/portraits/men/44.jpg",
+              achievements: ["Marathon Runner", "HIIT Specialist", "Nutrition Expert"],
+            },
+            {
+              name: "Sarah",
+              role: "Flexibility Mentor",
+              img: "https://randomuser.me/api/portraits/women/65.jpg",
+              achievements: ["Yoga Instructor", "Pilates Certified", "Wellness Coach"],
+            },
+          ].map((trainer) => (
+            <div key={trainer.name} className="bg-gray-950 border border-gray-800 p-6 rounded-2xl text-center hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+              <img
+                src={trainer.img}
+                alt={trainer.name}
+                className="w-20 h-20 mx-auto rounded-full mb-4 object-cover border-2 border-amber-500"
+              />
+              <h3 className="text-xl font-semibold mb-2 text-amber-200">{trainer.name}</h3>
+              <p className="text-gray-400 mb-4">{trainer.role}</p>
+              <ul className="text-sm text-gray-300 space-y-1">
+                {trainer.achievements.map((achievement, i) => (
+                  <li key={i} className="flex items-center justify-center gap-2">
+                    <span className="text-amber-400">•</span>
+                    {achievement}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="mt-24 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 text-amber-200">Pricing Plans</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              plan: "Basic",
+              price: "₹999",
+              benefits: [
+                "Access to gym floor",
+                "Free fitness assessment",
+                "Locker room access",
+              ],
+            },
+            {
+              plan: "Standard",
+              price: "₹1999",
+              benefits: [
+                "Includes Basic benefits",
+                "2 personal training sessions",
+                "Weekly group classes",
+              ],
+            },
+            {
+              plan: "Premium",
+              price: "₹2999",
+              benefits: [
+                "Includes Standard benefits",
+                "Unlimited personal training",
+                "Nutrition coaching + VIP support",
+              ],
+            },
+          ].map((p) => (
+            <div key={p.plan} className="bg-gray-950 border border-gray-800 p-6 rounded-2xl text-center hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+              <h3 className="text-xl font-semibold mb-2 text-amber-200">{p.plan}</h3>
+              <p className="text-3xl font-bold mb-4 text-white">{p.price}</p>
+              <ul className="mb-6 space-y-3 text-left text-gray-300">
+                {p.benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-3">
+                    <span className="mt-1 inline-block h-2 w-2 rounded-full bg-amber-400" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+              <button className="bg-amber-500 text-black px-4 py-2 rounded-lg hover:bg-amber-600 transition">
+                Choose Plan
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="mt-24 px-6">
+        <h2 className="text-3xl font-bold text-center mb-10 text-amber-200">What Our Clients Say</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {["Amazing gym!", "Best trainers!", "Loved the atmosphere!"].map((review, i) => (
+            <div key={i} className="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-lg">
+              <p className="text-amber-100">"{review}"</p>
+              <p className="mt-4 text-sm text-gray-400">- Member</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Premium Health Tools */}
+      <section className="mt-24 px-6">
+        <div className="text-center mb-12">
+          <span className="inline-block mb-4 px-4 py-2 text-xs uppercase tracking-[0.4em] text-amber-200 bg-amber-500/10 rounded-full">
+            Premium Features
+          </span>
+          <h2 className="text-4xl font-bold tracking-tight text-white">
+            Advanced Health Tools
+          </h2>
+          <p className="mt-4 max-w-2xl mx-auto text-gray-400">
+            Unlock personalized tracking and insights. Subscribe for just ₹500 to access all premium features.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {/* Calorie Tracker */}
+          <div className="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-2xl relative">
+            <div className="absolute top-4 right-4 bg-amber-500 text-black px-2 py-1 rounded-full text-xs font-bold">
+              PREMIUM
+            </div>
+            <h3 className="text-xl font-semibold mb-4 text-amber-200">Calorie Tracker</h3>
+            <p className="text-gray-400 text-sm mb-4">Track daily calorie intake and manage your diet.</p>
+            <button className="w-full bg-amber-500 text-black py-2 rounded-lg font-semibold hover:bg-amber-600 transition">
+              Unlock for ₹500
+            </button>
+          </div>
+
+          {/* Weight Tracking */}
+          <div className="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-2xl relative">
+            <div className="absolute top-4 right-4 bg-amber-500 text-black px-2 py-1 rounded-full text-xs font-bold">
+              PREMIUM
+            </div>
+            <h3 className="text-xl font-semibold mb-4 text-amber-200">Weight Tracking</h3>
+            <p className="text-gray-400 text-sm mb-4">Monitor your weight progress over time.</p>
+            <button className="w-full bg-amber-500 text-black py-2 rounded-lg font-semibold hover:bg-amber-600 transition">
+              Unlock for ₹500
+            </button>
+          </div>
+
+          {/* Diet Plans */}
+          <div className="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-2xl relative">
+            <div className="absolute top-4 right-4 bg-amber-500 text-black px-2 py-1 rounded-full text-xs font-bold">
+              PREMIUM
+            </div>
+            <h3 className="text-xl font-semibold mb-4 text-amber-200">Diet Plans</h3>
+            <p className="text-gray-400 text-sm mb-4">Get personalized diet plans and meal suggestions.</p>
+            <button className="w-full bg-amber-500 text-black py-2 rounded-lg font-semibold hover:bg-amber-600 transition">
+              Unlock for ₹500
+            </button>
+          </div>
+        </div>
+
+        <div className="text-center mt-12">
+          <button className="bg-amber-500 text-black px-8 py-4 rounded-lg font-semibold hover:bg-amber-600 transition text-lg">
+            Subscribe to All Premium Features for ₹500
+          </button>
+          <p className="text-gray-400 mt-4">One-time payment. Lifetime access.</p>
+        </div>
+      </section>
+
+      {/* Inquiry Form */}
+      <section className="mt-24 px-6">
+        <div className="max-w-2xl mx-auto bg-gray-950 border border-gray-800 p-8 rounded-2xl shadow-2xl">
+          <h2 className="text-3xl font-bold text-center mb-8 text-amber-200">Get In Touch</h2>
+          <p className="text-center text-gray-400 mb-8">Ready to start your fitness journey? Send us your inquiry and we'll get back to you soon!</p>
+          <form className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                <input
+                  type="text"
+                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  placeholder="Your Name"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                <input
+                  type="email"
+                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  placeholder="your@email.com"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+              <input
+                type="tel"
+                className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                placeholder="+1 (123) 456-7890"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Message (Optional)</label>
+              <textarea
+                rows={4}
+                className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                placeholder="Tell us about your goals..."
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-amber-500 text-black py-3 rounded-lg font-semibold hover:bg-amber-600 transition"
+            >
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-24 p-6 text-center text-gray-400 border-t border-gray-700">
+        <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="text-amber-200 font-semibold mb-4">Location</h3>
+            <p className="text-sm">123 Fitness Street<br />Downtown City, State 12345</p>
+          </div>
+          <div>
+            <h3 className="text-amber-200 font-semibold mb-4">Contact</h3>
+            <p className="text-sm">Phone: +1 (123) 456-7890<br />WhatsApp: +1 (123) 456-7890</p>
+          </div>
+          <div>
+            <h3 className="text-amber-200 font-semibold mb-4">Hours</h3>
+            <p className="text-sm">Mon-Fri: 5AM - 11PM<br />Sat-Sun: 6AM - 10PM</p>
+          </div>
+        </div>
+        <p>© 2026 Fitness Pro. All rights reserved.</p>
+      </footer>
+
+    </main>
+  );
+}
